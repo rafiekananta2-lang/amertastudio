@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amerta Studio — Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f8f8f8;--bg3:#f0f0f0;--bg4:#e8e8e8;
+  --text:#0a0a0a;--text-muted:#666;--text-dim:#aaa;
+  --border:#e0e0e0;--border-dark:#222;
+  --accent:#0a0a0a;--accent-hover:#333;
+  --green:#25D366;--gold:#c8a84b;--red:#c0392b;
+  --track-a:#1a1a2e;--track-b:#2d5016;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;background:rgba(255,255,255,0.95);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;letter-spacing:0.05em;color:var(--text)}
+.logo span{font-style:italic;font-weight:400}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--text)}
+.nav-book{background:var(--text);color:#fff;padding:0.6rem 1.5rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;border:1px solid var(--text);transition:all 0.3s;font-family:'Inter',sans-serif;font-weight:400}
+.nav-book:hover{background:#fff;color:var(--text)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.98);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;color:var(--text);font-size:1.1rem;letter-spacing:0.2em;text-transform:uppercase}
+.mobile-menu .nav-book{font-size:0.85rem;padding:0.9rem 2.5rem}
+.mobile-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid var(--border);color:var(--text-muted);width:36px;height:36px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+#hero{height:100vh;position:relative;display:flex;align-items:center;padding:0 3rem;overflow:hidden;background:#fff}
+.hero-line-v{position:absolute;top:0;bottom:0;width:1px;background:var(--border)}
+.hero-line-v:nth-child(1){left:25%}
+.hero-line-v:nth-child(2){left:50%}
+.hero-line-v:nth-child(3){left:75%}
+.hero-photos-side{position:absolute;right:0;top:0;bottom:0;width:50%;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden}
+.hero-photo{overflow:hidden;position:relative}
+.hero-photo .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:#ccc}
+.ph1{background:#f5f5f5}.ph2{background:#ececec}.ph3{background:#f0f0f0}.ph4{background:#e8e8e8}
+.hero-content{position:relative;z-index:2;max-width:480px}
+.hero-eyebrow{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--text-muted)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--text-muted)}
+.hero-sub{font-size:0.85rem;color:var(--text-muted);line-height:1.9;max-width:380px;margin-bottom:2.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:1.2rem;background:var(--text);color:#fff;padding:1rem 2rem;font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;border:1px solid var(--text);transition:all 0.35s}
+.hero-cta:hover{background:#fff;color:var(--text)}
+.hero-num{position:absolute;bottom:3rem;left:3rem;font-size:0.65rem;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase}
+
+/* GALLERY */
+#gallery{padding:7rem 3rem}
+.section-header{margin-bottom:4rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.section-tag{font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:400;color:var(--text);line-height:1.2}
+.section-note{font-size:0.75rem;color:var(--text-dim);max-width:250px;line-height:1.7;text-align:right}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:2px}
+.gallery-grid.r2{grid-template-columns:2fr 1fr 1fr}
+.gallery-item{overflow:hidden;position:relative;cursor:pointer;background:var(--bg2)}
+.gallery-item:nth-child(1){aspect-ratio:3/4}
+.gallery-item:nth-child(2){aspect-ratio:3/4}
+.gallery-item:nth-child(3){aspect-ratio:3/4}
+.gallery-item:nth-child(4){aspect-ratio:3/4}
+.r2 .gallery-item:nth-child(1){aspect-ratio:16/9}
+.r2 .gallery-item:nth-child(2){aspect-ratio:4/3}
+.r2 .gallery-item:nth-child(3){aspect-ratio:4/3}
+.gph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;color:#bbb;font-size:1rem;transition:all 0.5s}
+.gallery-item:hover .gph{filter:brightness(0.9);transform:scale(1.03)}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);opacity:0;transition:opacity 0.3s;color:#fff;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase}
+.gallery-item:hover .gallery-caption{opacity:1}
+.gp1{background:#f0eeeb}.gp2{background:#ece9e5}.gp3{background:#e8e5e1}.gp4{background:#f2f0ed}
+.gp5{background:#edeae7}.gp6{background:#e5e2de}.gp7{background:#f0ecea}
+
+/* PRICING */
+#pricing{background:var(--bg2);padding:7rem 3rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.pricing-card{background:#fff;padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1rem;transition:box-shadow 0.3s;position:relative}
+.pricing-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.08);z-index:1}
+.pricing-icon{font-size:1.8rem}
+.pricing-track{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.2rem 0.55rem;display:inline-block;margin-bottom:0.25rem;border:1px solid}
+.track-a-badge{color:#1a1a2e;border-color:#1a1a2e;background:#f0f0f8}
+.track-b-badge{color:#2d5016;border-color:#2d5016;background:#f0f5ec}
+.pricing-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--text)}
+.pricing-price{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:400;color:var(--text);line-height:1}
+.pricing-price span{font-family:'Inter',sans-serif;font-size:0.72rem;color:var(--text-muted);font-weight:300}
+.pricing-includes{list-style:none;display:flex;flex-direction:column;gap:0.45rem;flex:1}
+.pricing-includes li{font-size:0.75rem;color:var(--text-muted);line-height:1.5;display:flex;align-items:flex-start;gap:0.5rem}
+.pricing-includes li::before{content:'—';color:var(--text-dim);flex-shrink:0}
+.pricing-book-btn{background:var(--text);color:#fff;border:1px solid var(--text);padding:0.7rem 1rem;font-family:'Inter',sans-serif;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-align:center;margin-top:auto}
+.pricing-book-btn:hover{background:#fff;color:var(--text)}
+
+/* SERVICES */
+#services{background:var(--text);padding:7rem 3rem}
+#services .section-tag{color:#666}
+#services .section-title{color:#fff}
+.services-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3rem}
+.track-block{border:1px solid #333;padding:2rem}
+.track-label{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:0.5rem}
+.track-label-a{color:#8888cc}
+.track-label-b{color:#88cc88}
+.track-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;margin-bottom:0.5rem}
+.track-desc{font-size:0.75rem;color:#666;line-height:1.7}
+.track-types{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+.track-type-tag{font-size:0.62rem;letter-spacing:0.1em;padding:0.2rem 0.6rem;border:1px solid #333;color:#555;text-transform:uppercase}
+.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#222;margin-top:0}
+.service-card{background:var(--text);padding:2.5rem 1.5rem;transition:background 0.3s;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.3s}
+.service-card:hover{background:#111;border-bottom-color:#fff}
+.service-icon{font-size:1.8rem;margin-bottom:1.5rem}
+.service-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;margin-bottom:0.4rem;font-weight:400}
+.service-desc{font-size:0.75rem;color:#666;line-height:1.7;margin-top:0.5rem}
+.service-arrow{margin-top:1.5rem;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:#444;transition:color 0.3s}
+.service-card:hover .service-arrow{color:#fff}
+.service-track-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:0.4rem;vertical-align:middle}
+.dot-a{background:#8888cc}
+.dot-b{background:#88cc88}
+
+/* BOOKING */
+#booking{padding:7rem 3rem;background:#fff}
+.booking-wrapper{max-width:900px;margin:0 auto}
+
+/* Track selector */
+.track-selector{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:3rem}
+.track-opt{background:#fff;padding:2rem;cursor:pointer;transition:all 0.3s;border-bottom:3px solid transparent}
+.track-opt:hover{background:var(--bg2)}
+.track-opt.selected-track-a{border-bottom-color:var(--track-a);background:#f8f8fc}
+.track-opt.selected-track-b{border-bottom-color:var(--track-b);background:#f8fcf5}
+.track-opt-label{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.track-opt-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--text);margin-bottom:0.4rem}
+.track-opt-types{font-size:0.72rem;color:var(--text-muted);line-height:1.7}
+.track-opt-check{width:18px;height:18px;border:1px solid var(--border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;margin-left:auto;transition:all 0.3s}
+.track-opt.selected-track-a .track-opt-check{background:var(--track-a);border-color:var(--track-a);color:#fff}
+.track-opt.selected-track-b .track-opt-check{background:var(--track-b);border-color:var(--track-b);color:#fff}
+
+.progress-bar{display:flex;align-items:flex-start;justify-content:center;margin-bottom:4rem;gap:0}
+.prog-step-wrap{display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.prog-line{width:100px;height:1px;background:var(--border);margin-bottom:1.7rem;transition:background 0.4s}
+.prog-dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--text-dim);transition:all 0.4s}
+.prog-label{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);transition:color 0.4s}
+.prog-dot.active{border-color:var(--text);color:var(--text);background:#fff}
+.prog-dot.done{border-color:var(--text);background:var(--text);color:#fff}
+.prog-label.active,.prog-label.done{color:var(--text)}
+.prog-line.done{background:var(--text)}
+
+.step{display:none}
+.step.active{display:block}
+.step-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--text);margin-bottom:0.5rem}
+.step-sub{font-size:0.82rem;color:var(--text-muted);margin-bottom:2.5rem;line-height:1.8}
+
+/* Time Slots */
+.date-picker{margin-bottom:2rem}
+.date-picker label{display:block;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.6rem}
+.date-picker input{background:#fff;border:1px solid var(--border);color:var(--text);padding:0.8rem 1rem;font-family:'Inter',sans-serif;font-size:0.88rem;width:260px;outline:none;transition:border 0.3s}
+.date-picker input:focus{border-color:var(--text)}
+.time-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.time-slot{background:#fff;border:1px solid var(--border);padding:0.65rem 0.4rem;text-align:center;font-size:0.78rem;color:var(--text-muted);cursor:pointer;transition:all 0.2s;letter-spacing:0.03em}
+.time-slot:hover:not(.booked){border-color:var(--text);color:var(--text)}
+.time-slot.selected{border-color:var(--text);background:var(--text);color:#fff}
+.time-slot.booked{opacity:0.3;cursor:not-allowed;text-decoration:line-through}
+.legend{display:flex;gap:2rem;margin-top:1.2rem;font-size:0.7rem;color:var(--text-muted);flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:0.5rem}
+.legend-dot{width:10px;height:10px;border:1px solid}
+.legend-dot.av{border-color:var(--border)}
+.legend-dot.sl{background:var(--text);border-color:var(--text)}
+.legend-dot.bk{opacity:0.3;border-color:var(--border)}
+
+/* Form */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted)}
+.form-input{background:#fff;border:1px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border 0.3s;width:100%}
+.form-input:focus{border-color:var(--text)}
+.form-input::placeholder{color:var(--text-dim)}
+.photo-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1.5rem}
+.photo-type{background:#fff;border:1px solid var(--border);padding:1.2rem 0.75rem;text-align:center;cursor:pointer;transition:all 0.25s;position:relative}
+.photo-type:hover{border-color:var(--text)}
+.photo-type.selected{border-color:var(--text);background:var(--text)}
+.photo-type-icon{font-size:1.4rem;margin-bottom:0.5rem}
+.photo-type-name{font-size:0.68rem;color:var(--text-muted);line-height:1.4;letter-spacing:0.05em}
+.photo-type.selected .photo-type-name{color:#fff}
+.notes-input{width:100%;background:#fff;border:1px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border 0.3s;resize:vertical;min-height:90px}
+.notes-input:focus{border-color:var(--text)}
+
+/* Confirm + Countdown */
+.confirm-card{border:1px solid var(--border);padding:2.5rem;margin-bottom:1.5rem}
+.confirm-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+.confirm-studio{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:var(--text)}
+.confirm-badge{background:var(--text);color:#fff;padding:0.4rem 0.9rem;font-size:0.72rem;letter-spacing:0.1em}
+.confirm-rows{display:flex;flex-direction:column;gap:1rem}
+.confirm-row{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1rem;border-bottom:1px solid var(--border);gap:1rem}
+.confirm-row:last-child{border-bottom:none;padding-bottom:0}
+.confirm-key{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);flex-shrink:0}
+.confirm-val{font-size:0.85rem;color:var(--text);text-align:right}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:0.75rem;background:#25D366;color:#fff;border:none;width:100%;padding:1.1rem;font-family:'Inter',sans-serif;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-weight:500}
+.wa-btn:hover{background:#1ebe5d}
+
+/* COUNTDOWN BOX */
+.countdown-box{background:#fffbf0;border:1px solid #f0d060;padding:1.2rem 1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.2rem}
+.countdown-box.expired{background:#fff5f5;border-color:#f0a0a0}
+.countdown-icon{font-size:1.4rem;flex-shrink:0}
+.countdown-text{flex:1}
+.countdown-title{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:#8a6a00;margin-bottom:0.2rem}
+.countdown-box.expired .countdown-title{color:#c00}
+.countdown-desc{font-size:0.78rem;color:#665500;line-height:1.5}
+.countdown-box.expired .countdown-desc{color:#900}
+.countdown-timer{font-family:'Playfair Display',serif;font-size:1.8rem;color:#8a6a00;font-weight:400;flex-shrink:0;min-width:70px;text-align:center}
+.countdown-box.expired .countdown-timer{color:#c00}
+
+.wa-note{font-size:0.72rem;color:var(--text-dim);text-align:center;margin-top:0.8rem;line-height:1.7}
+.change-notice{background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;margin-top:1rem;font-size:0.75rem;color:var(--text-muted);line-height:1.7;display:flex;align-items:flex-start;gap:0.75rem}
+.change-notice-icon{flex-shrink:0;font-size:1rem}
+
+/* Buttons */
+.btn-primary{background:var(--text);color:#fff;border:1px solid var(--text);padding:0.9rem 2.2rem;font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{background:#fff;color:var(--text)}
+.btn-primary:disabled{opacity:0.25;cursor:not-allowed}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1px solid var(--border);padding:0.9rem 1.8rem;font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.btn-secondary:hover{border-color:var(--text);color:var(--text)}
+.btn-group{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:2.5rem;flex-wrap:wrap}
+
+/* ADMIN */
+#admin-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,0.95);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#admin-overlay.open{display:flex}
+.admin-login{background:#fff;border:1px solid var(--border);padding:3rem;width:400px;max-width:90vw}
+.admin-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:0.3rem}
+.admin-sub{font-size:0.72rem;color:var(--text-muted);margin-bottom:2rem;letter-spacing:0.05em}
+.admin-field{margin-bottom:1.2rem}
+.admin-field label{display:block;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem}
+.admin-field input{width:100%;background:#fff;border:1px solid var(--border);color:var(--text);padding:0.8rem 1rem;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border 0.3s}
+.admin-field input:focus{border-color:var(--text)}
+.admin-error{font-size:0.72rem;color:#c00;margin-bottom:1rem;display:none}
+.admin-btn{width:100%;background:var(--text);color:#fff;border:none;padding:0.9rem;font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.admin-btn:hover{background:#333}
+.close-admin{position:fixed;top:2rem;right:2rem;background:none;border:1px solid var(--border);color:var(--text-muted);width:36px;height:36px;font-size:1rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.close-admin:hover{border-color:var(--text);color:var(--text)}
+
+/* DASHBOARD */
+#dashboard{display:none;position:fixed;inset:0;background:#f8f8f8;z-index:999;overflow-y:auto}
+#dashboard.open{display:block}
+.dash-nav{background:#fff;border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:0.5rem}
+.dash-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text)}
+.dash-nav-right{display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap}
+.dash-badge{font-size:0.62rem;letter-spacing:0.12em;color:var(--text-muted);background:var(--bg2);padding:0.3rem 0.8rem;border:1px solid var(--border);text-transform:uppercase}
+.dash-logout{background:none;border:1px solid var(--border);color:var(--text-muted);padding:0.4rem 1rem;font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.3s;text-transform:uppercase}
+.dash-logout:hover{border-color:var(--text);color:var(--text)}
+.dash-tab{background:none;border:1px solid var(--border);color:var(--text-muted);padding:0.4rem 1rem;font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.3s;text-transform:uppercase}
+.dash-tab:hover{border-color:var(--text);color:var(--text)}
+.dash-panel{display:none}.dash-panel.active{display:block}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.settings-section{background:#fff;border:1px solid var(--border);padding:1.5rem}
+.settings-section.full{grid-column:1/-1}
+.settings-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:var(--text);margin-bottom:0.25rem}
+.settings-desc{font-size:0.72rem;color:var(--text-muted);margin-bottom:1.2rem;line-height:1.6}
+.settings-field{margin-bottom:1rem}
+.settings-field label{display:block;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem}
+.settings-field input{width:100%;background:#fff;border:1px solid var(--border);color:var(--text);padding:0.7rem 0.9rem;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;transition:border 0.3s}
+.settings-field input:focus{border-color:var(--text)}
+.settings-save{background:var(--text);color:#fff;border:none;padding:0.7rem 1.8rem;font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;margin-top:0.5rem}
+.settings-save:hover{background:#333}
+.settings-note{font-size:0.68rem;color:var(--text-dim);margin-top:0.75rem;line-height:1.7;padding:0.75rem;background:var(--bg2);border-left:2px solid var(--border)}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--text);color:#fff;padding:0.8rem 1.5rem;font-size:0.75rem;letter-spacing:0.1em;z-index:9999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+.dash-body{padding:2rem;max-width:1200px;margin:0 auto}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:2rem}
+.dash-stat{background:#fff;padding:1.5rem;border-bottom:3px solid transparent;transition:border-color 0.3s}
+.dash-stat:hover{border-bottom-color:var(--text)}
+.dash-stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;color:var(--text);line-height:1}
+.dash-stat-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-top:0.4rem}
+.dash-section-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--text);margin-bottom:1rem}
+.dash-card{background:#fff;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem}
+.dash-filters{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.dash-filter{background:#fff;border:1px solid var(--border);color:var(--text-muted);padding:0.4rem 1rem;font-size:0.68rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;text-transform:uppercase}
+.dash-filter:hover,.dash-filter.active{border-color:var(--text);color:#fff;background:var(--text)}
+.bookings-table{width:100%;border-collapse:collapse;font-size:0.8rem}
+.bookings-table th{text-align:left;padding:0.6rem 0.75rem;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);font-weight:400}
+.bookings-table td{padding:0.9rem 0.75rem;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:middle}
+.bookings-table tr:last-child td{border-bottom:none}
+.bookings-table tr:hover td{background:var(--bg2);color:var(--text)}
+.status-badge{display:inline-block;padding:0.2rem 0.65rem;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:1px solid}
+.status-pending{border-color:#d4a017;color:#d4a017}
+.status-waiting-wa{border-color:#e67e22;color:#e67e22}
+.status-confirmed{border-color:#2d8a5e;color:#2d8a5e}
+.status-cancelled{border-color:#c00;color:#c00}
+.status-expired{border-color:#999;color:#999}
+.action-btns{display:flex;gap:0.3rem;flex-wrap:wrap}
+.action-btn{background:none;border:1px solid var(--border);color:var(--text-muted);padding:0.25rem 0.55rem;font-size:0.62rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap}
+.action-btn:hover{border-color:var(--text);color:var(--text)}
+.action-btn.danger:hover{border-color:#c00;color:#c00}
+.block-date-pick{background:#fff;border:1px solid var(--border);color:var(--text);padding:0.6rem 0.9rem;font-family:'Inter',sans-serif;font-size:0.82rem;outline:none;margin-bottom:1rem;transition:border 0.3s}
+.block-date-pick:focus{border-color:var(--text)}
+.blocked-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:1rem}
+.blocked-slot{background:#fff;border:1px solid var(--border);padding:0.4rem 0.5rem;text-align:center;font-size:0.72rem;color:var(--text-muted);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:space-between}
+.blocked-slot.blocked-set{border-color:#c00;color:#c00;background:#fff5f5}
+.blocked-slot:hover{border-color:var(--text)}
+.track-filter-badge{font-size:0.58rem;padding:0.1rem 0.4rem;border:1px solid;display:inline-block;letter-spacing:0.1em;text-transform:uppercase;margin-left:0.3rem;vertical-align:middle}
+.track-a-inline{color:#1a1a2e;border-color:#1a1a2e;background:#f0f0f8}
+.track-b-inline{color:#2d5016;border-color:#2d5016;background:#f0f5ec}
+
+/* CALENDAR */
+.cal-wrap{background:#fff;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.cal-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);font-weight:400}
+.cal-nav{display:flex;gap:0.4rem}
+.cal-nav-btn{background:none;border:1px solid var(--border);color:var(--text-muted);width:28px;height:28px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-family:'Inter',sans-serif}
+.cal-nav-btn:hover{border-color:var(--text);color:var(--text)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day-label{text-align:center;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);padding:0.3rem 0;font-weight:400}
+.cal-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:0.78rem;color:var(--text-muted);cursor:pointer;border:1px solid transparent;border-radius:0;transition:all 0.15s;position:relative}
+.cal-cell:hover:not(.cal-empty){border-color:var(--border);background:var(--bg2);color:var(--text)}
+.cal-cell.cal-today{border-color:var(--text);color:var(--text);font-weight:500}
+.cal-cell.cal-selected{background:var(--text);color:#fff;border-color:var(--text)}
+.cal-cell.cal-selected:hover{background:#333}
+.cal-cell.cal-empty{cursor:default}
+.cal-cell.cal-has-booking{color:var(--text)}
+.cal-dots{display:flex;gap:2px;align-items:center;justify-content:center}
+.cal-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.cal-dot-a{background:#1a1a2e}
+.cal-dot-b{background:#2d5016}
+.cal-dot-both{background:#c8a84b}
+.cal-selected-info{font-size:0.72rem;color:var(--text-muted);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
+.cal-clear-filter{background:none;border:1px solid var(--border);color:var(--text-muted);padding:0.2rem 0.6rem;font-size:0.62rem;cursor:pointer;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.08em;transition:all 0.2s}
+.cal-clear-filter:hover{border-color:var(--text);color:var(--text)}
+
+/* WA ADMIN NOTIF BADGE */
+.wa-notif-badge{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.62rem;color:#2d8a5e;letter-spacing:0.08em;background:#f0faf5;border:1px solid #c0e8d5;padding:0.25rem 0.65rem;margin-left:0.5rem}
+.wa-notif-badge.fail{color:#c00;background:#fff5f5;border-color:#f0c0c0}
+
+/* FOOTER */
+footer{background:var(--text);padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;font-style:italic}
+.footer-mid{font-size:0.72rem;color:#666;text-align:center;line-height:2}
+.footer-admin{background:none;border:none;color:#444;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:color 0.3s}
+.footer-admin:hover{color:#fff}
+.divider{height:1px;background:var(--border);margin:5rem 0}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #hero{padding:0 1.5rem;flex-direction:column;justify-content:center;padding-top:5rem}
+  .hero-photos-side{display:none}
+  .hero-num{left:1.5rem;bottom:1.5rem}
+  #gallery,#booking,#services,#pricing{padding:4rem 1.5rem}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid.r2{grid-template-columns:1fr 1fr}
+  .r2 .gallery-item:nth-child(1){aspect-ratio:16/9;grid-column:1/-1}
+  .time-grid{grid-template-columns:repeat(4,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .photo-types{grid-template-columns:repeat(3,1fr)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .services-intro{grid-template-columns:1fr;gap:1rem}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .blocked-grid{grid-template-columns:repeat(4,1fr)}
+  footer{flex-direction:column;text-align:center}
+  .section-header{flex-direction:column;align-items:flex-start}
+  .section-note{text-align:left;max-width:100%}
+  .track-selector{grid-template-columns:1fr}
+  .prog-line{width:50px}
+  .settings-grid{grid-template-columns:1fr}
+  .confirm-row{flex-direction:column;gap:0.3rem}
+  .confirm-val{text-align:left}
+  .btn-group{justify-content:flex-start}
+}
+@media(max-width:480px){
+  .pricing-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .photo-types{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Amerta <span>Studio</span></div>
+  <div class="nav-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Layanan</a>
+    <a href="#pricing">Harga</a>
+    <a href="#booking">Booking</a>
+    <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </div>
+  <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+  <a href="#services" onclick="closeMobileMenu()">Layanan</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Harga</a>
+  <a href="#booking" onclick="closeMobileMenu()">Booking</a>
+  <button class="nav-book" onclick="closeMobileMenu();document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-line-v"></div>
+  <div class="hero-line-v"></div>
+  <div class="hero-line-v"></div>
+  <div class="hero-photos-side">
+    <div class="hero-photo"><div class="ph ph1">portrait</div></div>
+    <div class="hero-photo"><div class="ph ph2">couple</div></div>
+    <div class="hero-photo"><div class="ph ph3">session</div></div>
+    <div class="hero-photo"><div class="ph ph4">photobox</div></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Surabaya Photo Studio</div>
+    <h1 class="hero-title">Momen<br>yang <em>Tak</em><br>Terlupakan</h1>
+    <p class="hero-sub">Studio foto profesional dengan konsep modern. Dari selfphoto hingga sesi keluarga — setiap frame diabadikan dengan sempurna.</p>
+    <button class="hero-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      Booking Sekarang
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hero-num">Amerta Studio © 2024</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-left">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Hasil Karya<br>Studio Kami</h2>
+    </div>
+    <p class="section-note">Ganti placeholder di bawah dengan foto asli studio Anda</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gph gp1">Selfphoto</div><div class="gallery-caption">Selfphoto</div></div>
+    <div class="gallery-item"><div class="gph gp2">Couple</div><div class="gallery-caption">Photo Couple</div></div>
+    <div class="gallery-item"><div class="gph gp3">Session</div><div class="gallery-caption">Photo Session</div></div>
+    <div class="gallery-item"><div class="gph gp4">Photobox</div><div class="gallery-caption">Photobox</div></div>
+  </div>
+  <div class="gallery-grid r2" style="margin-top:2px">
+    <div class="gallery-item"><div class="gph gp5">MRT Box</div><div class="gallery-caption">MRT Box</div></div>
+    <div class="gallery-item"><div class="gph gp6">Cozy Booth</div><div class="gallery-caption">Cozy Booth</div></div>
+    <div class="gallery-item"><div class="gph gp7">Studio</div><div class="gallery-caption">Photo Session</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <div class="section-left">
+      <div class="section-tag">Harga</div>
+      <h2 class="section-title">Paket &<br>Harga Kami</h2>
+    </div>
+    <p class="section-note">Semua harga sudah termasuk hasil foto digital. Ganti harga di file HTML.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-icon">🤳</div>
+      <span class="pricing-track track-a-badge">Track A</span>
+      <div class="pricing-name">Selfphoto</div>
+      <div class="pricing-price">Rp 50K <span>/ sesi</span></div>
+      <ul class="pricing-includes">
+        <li>Durasi 30 menit</li>
+        <li>Semua hasil foto digital</li>
+        <li>Backdrop pilihan</li>
+        <li>Free retouching dasar</li>
+      </ul>
+      <button class="pricing-book-btn" onclick="goToBookingWithType('selfphoto','A')">Book Sekarang</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">💑</div>
+      <span class="pricing-track track-a-badge">Track A</span>
+      <div class="pricing-name">Photo Couple</div>
+      <div class="pricing-price">Rp 80K <span>/ sesi</span></div>
+      <ul class="pricing-includes">
+        <li>Durasi 30 menit</li>
+        <li>Semua hasil foto digital</li>
+        <li>Backdrop pilihan</li>
+        <li>Konsep romantis</li>
+      </ul>
+      <button class="pricing-book-btn" onclick="goToBookingWithType('couple','A')">Book Sekarang</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">📸</div>
+      <span class="pricing-track track-a-badge">Track A</span>
+      <div class="pricing-name">Photo Session</div>
+      <div class="pricing-price">Rp 150K <span>/ sesi</span></div>
+      <ul class="pricing-includes">
+        <li>Durasi 30 menit</li>
+        <li>Keluarga/group</li>
+        <li>Berbagai konsep</li>
+        <li>Semua hasil digital</li>
+      </ul>
+      <button class="pricing-book-btn" onclick="goToBookingWithType('session','A')">Book Sekarang</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">🗃️</div>
+      <span class="pricing-track track-b-badge">Track B</span>
+      <div class="pricing-name">Photobox</div>
+      <div class="pricing-price">Rp 30K <span>/ strip</span></div>
+      <ul class="pricing-includes">
+        <li>4 frame per strip</li>
+        <li>Cetak langsung</li>
+        <li>Filter pilihan</li>
+        <li>Bawa pulang hari ini</li>
+      </ul>
+      <button class="pricing-book-btn" onclick="goToBookingWithType('photobox','B')">Book Sekarang</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">🚇</div>
+      <span class="pricing-track track-b-badge">Track B</span>
+      <div class="pricing-name">MRT Box</div>
+      <div class="pricing-price">Rp 35K <span>/ strip</span></div>
+      <ul class="pricing-includes">
+        <li>Tema MRT kekinian</li>
+        <li>Cetak langsung</li>
+        <li>Aesthetic dijamin</li>
+        <li>Bawa pulang hari ini</li>
+      </ul>
+      <button class="pricing-book-btn" onclick="goToBookingWithType('mrtbox','B')">Book Sekarang</button>
+    </div>
+  </div>
+  <!-- Cozy Booth pricing shown separately -->
+  <div style="margin-top:1px;background:var(--border)">
+    <div class="pricing-card" style="display:grid;grid-template-columns:auto 1fr auto auto;gap:1.5rem;align-items:center;padding:1.5rem 2rem">
+      <div style="font-size:1.8rem">🛋️</div>
+      <div>
+        <span class="pricing-track track-b-badge" style="margin-bottom:0.3rem;display:inline-block">Track B</span>
+        <div class="pricing-name" style="margin-bottom:0.25rem">Cozy Booth</div>
+        <div style="font-size:0.75rem;color:var(--text-muted)">Booth nyaman dengan dekorasi estetik, cocok untuk konten lifestyle dan santai.</div>
+      </div>
+      <ul class="pricing-includes" style="max-width:220px">
+        <li>Cetak langsung</li>
+        <li>Dekorasi estetik</li>
+        <li>Cocok untuk konten</li>
+      </ul>
+      <div style="text-align:right">
+        <div class="pricing-price" style="margin-bottom:0.75rem">Rp 35K <span>/ strip</span></div>
+        <button class="pricing-book-btn" style="width:160px" onclick="goToBookingWithType('cozybooth','B')">Book Sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header" style="border-bottom:1px solid #222;padding-bottom:2rem;margin-bottom:2rem">
+    <div class="section-left">
+      <div class="section-tag">Layanan</div>
+      <h2 class="section-title" style="color:#fff">Pilih Paket Foto</h2>
+    </div>
+  </div>
+  <div class="services-intro">
+    <div class="track-block">
+      <div class="track-label track-label-a">● Track A — Studio Session</div>
+      <div class="track-title">Selfphoto, Couple & Session</div>
+      <div class="track-desc">Sesi foto dengan fotografer & backdrop premium. Booking per slot 30 menit, 1 client per jam di track ini.</div>
+      <div class="track-types">
+        <span class="track-type-tag">🤳 Selfphoto</span>
+        <span class="track-type-tag">💑 Couple</span>
+        <span class="track-type-tag">📸 Session</span>
+      </div>
+    </div>
+    <div class="track-block">
+      <div class="track-label track-label-b">● Track B — Print Booth</div>
+      <div class="track-title">Photobox, MRT Box & Cozy Booth</div>
+      <div class="track-desc">Booth foto mandiri dengan cetak langsung. Booking per slot, 1 client per jam di track ini — bisa berjalan bersamaan dengan Track A.</div>
+      <div class="track-types">
+        <span class="track-type-tag">🗃️ Photobox</span>
+        <span class="track-type-tag">🚇 MRT Box</span>
+        <span class="track-type-tag">🛋️ Cozy Booth</span>
+      </div>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" onclick="goToBookingWithType('selfphoto','A')">
+      <div class="service-icon">🤳</div>
+      <div class="service-name">Selfphoto</div>
+      <div class="service-desc">Foto mandiri dengan berbagai pose dan ekspresi terbaik Anda.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-a"></span>Track A · Book Now →</div>
+    </div>
+    <div class="service-card" onclick="goToBookingWithType('couple','A')">
+      <div class="service-icon">💑</div>
+      <div class="service-name">Photo Couple</div>
+      <div class="service-desc">Abadikan momen bersama pasangan dengan konsep romantis.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-a"></span>Track A · Book Now →</div>
+    </div>
+    <div class="service-card" onclick="goToBookingWithType('session','A')">
+      <div class="service-icon">📸</div>
+      <div class="service-name">Photo Session</div>
+      <div class="service-desc">Sesi foto lengkap untuk keluarga atau group dengan berbagai konsep.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-a"></span>Track A · Book Now →</div>
+    </div>
+    <div class="service-card" onclick="goToBookingWithType('photobox','B')">
+      <div class="service-icon">🗃️</div>
+      <div class="service-name">Photobox</div>
+      <div class="service-desc">Strip foto klasik, langsung cetak dan bawa pulang.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-b"></span>Track B · Book Now →</div>
+    </div>
+    <div class="service-card" onclick="goToBookingWithType('mrtbox','B')">
+      <div class="service-icon">🚇</div>
+      <div class="service-name">MRT Box</div>
+      <div class="service-desc">Booth foto tema MRT yang kekinian, hasil aesthetic dijamin.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-b"></span>Track B · Book Now →</div>
+    </div>
+  </div>
+  <div class="services-grid" style="margin-top:1px">
+    <div class="service-card" onclick="goToBookingWithType('cozybooth','B')" style="grid-column:1/-1">
+      <div class="service-icon">🛋️</div>
+      <div class="service-name">Cozy Booth</div>
+      <div class="service-desc">Booth nyaman dengan dekorasi estetik, cocok untuk konten lifestyle dan santai.</div>
+      <div class="service-arrow"><span class="service-track-dot dot-b"></span>Track B · Book Now →</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-header" style="margin-bottom:2rem">
+    <div class="section-left">
+      <div class="section-tag">Reservasi</div>
+      <h2 class="section-title">Booking Studio</h2>
+    </div>
+  </div>
+
+  <div class="booking-wrapper">
+
+    <!-- TRACK SELECTOR (Step 0 — always visible above progress) -->
+    <div id="trackSelectorWrap">
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.7">Pilih terlebih dahulu jenis layanan yang ingin kamu booking. Kedua track bisa berjalan di jam yang sama.</p>
+      <div class="track-selector">
+        <div class="track-opt" id="trackOptA" onclick="selectTrack('A')">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+            <div>
+              <div class="track-opt-label" style="color:#1a1a2e">● Track A</div>
+              <div class="track-opt-title">Studio Session</div>
+              <div class="track-opt-types">Selfphoto · Photo Couple · Photo Session</div>
+            </div>
+            <div class="track-opt-check" id="checkA">✓</div>
+          </div>
+        </div>
+        <div class="track-opt" id="trackOptB" onclick="selectTrack('B')">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+            <div>
+              <div class="track-opt-label" style="color:#2d5016">● Track B</div>
+              <div class="track-opt-title">Print Booth</div>
+              <div class="track-opt-types">Photobox · MRT Box · Cozy Booth</div>
+            </div>
+            <div class="track-opt-check" id="checkB">✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar" style="margin-top:3rem">
+      <div class="prog-step-wrap">
+        <div class="prog-dot active" id="pd1">1</div>
+        <div class="prog-label active" id="pl1">Pilih Jam</div>
+      </div>
+      <div class="prog-line" id="pline1"></div>
+      <div class="prog-step-wrap">
+        <div class="prog-dot" id="pd2">2</div>
+        <div class="prog-label" id="pl2">Data Diri</div>
+      </div>
+      <div class="prog-line" id="pline2"></div>
+      <div class="prog-step-wrap">
+        <div class="prog-dot" id="pd3">3</div>
+        <div class="prog-label" id="pl3">Konfirmasi</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+      <h3 class="step-title">Pilih Tanggal & Jam</h3>
+      <p class="step-sub" id="step1Sub">Pilih tanggal dan slot waktu yang tersedia. Setiap sesi berdurasi 30 menit.</p>
+      <div class="date-picker">
+        <label>Tanggal Kunjungan</label>
+        <input type="date" id="bookingDate" onchange="renderTimeSlots()">
+      </div>
+      <div id="timeGrid" class="time-grid"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot av"></div> Tersedia</div>
+        <div class="legend-item"><div class="legend-dot sl"></div> Dipilih</div>
+        <div class="legend-item"><div class="legend-dot bk"></div> Tidak Tersedia</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" id="step1Next" onclick="goStep(2)" disabled>Lanjutkan →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+      <h3 class="step-title">Data Diri & Jenis Foto</h3>
+      <p class="step-sub">Lengkapi informasi Anda dan pilih jenis foto yang diinginkan.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input class="form-input" type="text" id="inputName" placeholder="Nama Anda">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor WhatsApp *</label>
+          <input class="form-input" type="tel" id="inputPhone" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="inputEmail" placeholder="email@contoh.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jumlah Orang *</label>
+          <input class="form-input" type="number" id="inputPeople" min="1" max="20" placeholder="1">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label" style="margin-bottom:0.75rem">Jenis Foto *</label>
+        <div class="photo-types" id="photoTypesGrid">
+          <!-- Rendered dynamically based on track -->
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Catatan Tambahan</label>
+        <textarea class="notes-input" id="inputNotes" placeholder="Konsep khusus, permintaan properti, dll..."></textarea>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="goStep(1)">← Kembali</button>
+        <button class="btn-primary" onclick="goStep(3)">Lanjutkan →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3">
+      <h3 class="step-title">Konfirmasi Booking</h3>
+      <p class="step-sub">Periksa detail booking lalu kirim konfirmasi ke WhatsApp admin dalam <strong>15 menit</strong>.</p>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-box" id="countdownBox">
+        <div class="countdown-icon">⏳</div>
+        <div class="countdown-text">
+          <div class="countdown-title">Konfirmasi ke WhatsApp Admin</div>
+          <div class="countdown-desc">Booking akan <strong>hangus otomatis</strong> jika tidak dikonfirmasi via WA dalam waktu:</div>
+        </div>
+        <div class="countdown-timer" id="countdownTimer">15:00</div>
+      </div>
+
+      <div class="confirm-card">
+        <div class="confirm-header">
+          <div>
+            <div class="confirm-studio">Amerta Studio</div>
+            <div style="font-size:0.68rem;color:var(--text-dim);margin-top:0.25rem;letter-spacing:0.1em;text-transform:uppercase">Booking Request</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem">
+            <div class="confirm-badge" id="confirmBadge">—</div>
+            <span id="confirmTrackBadge" class="track-filter-badge"></span>
+          </div>
+        </div>
+        <div class="confirm-rows">
+          <div class="confirm-row"><span class="confirm-key">Tanggal</span><span class="confirm-val" id="cDate">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Jam</span><span class="confirm-val" id="cTime">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Nama</span><span class="confirm-val" id="cName">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">WhatsApp</span><span class="confirm-val" id="cPhone">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Jenis Foto</span><span class="confirm-val" id="cType">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Jumlah Orang</span><span class="confirm-val" id="cPeople">—</span></div>
+          <div class="confirm-row" id="cNotesRow" style="display:none"><span class="confirm-key">Catatan</span><span class="confirm-val" id="cNotes" style="max-width:60%;text-align:right">—</span></div>
+        </div>
+      </div>
+
+      <button class="wa-btn" id="waSendBtn" onclick="sendToWA()">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Kirim Konfirmasi ke WhatsApp Admin
+      </button>
+      <p class="wa-note">Anda akan diarahkan ke WhatsApp. Admin akan membalas untuk konfirmasi jadwal dan pembayaran.</p>
+      <div style="text-align:center;margin-top:0.5rem"><span class="wa-notif-badge" id="adminWANotifStatus" style="display:none"></span></div>
+
+      <div class="change-notice">
+        <div class="change-notice-icon">ℹ️</div>
+        <div>Ingin <strong>membatalkan</strong> atau <strong>ganti jam</strong>? Hubungi admin terlebih dahulu via WhatsApp. Perubahan tidak bisa dilakukan sendiri tanpa konfirmasi admin.
+          <br><a href="#" onclick="sendChangeRequestWA();return false;" style="color:var(--text);font-size:0.72rem;text-decoration:underline;display:inline-block;margin-top:0.4rem">Hubungi Admin untuk Ubah/Batalkan →</a>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="goStep(2)">← Ubah Data</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Amerta Studio</div>
+  <div class="footer-mid">
+    Jl. Gajah Mada Ruko A-2, Sukorejo, Bojonegoro (samping zy shoes atau cari di google maps Amerta Studio) · Buka setiap hari 09.00–21.00 WIB<br>
+    <span style="color:#555">Ganti alamat ini di file HTML</span>
+  </div>
+  <button class="footer-admin" onclick="openAdminLogin()">⚙ Admin</button>
+</footer>
+
+<!-- ADMIN LOGIN -->
+<div id="admin-overlay">
+  <button class="close-admin" onclick="closeAdminLogin()">✕</button>
+  <div class="admin-login">
+    <div class="admin-logo">Amerta Studio</div>
+    <div class="admin-sub">Dashboard Admin — Akses Terbatas</div>
+    <div class="admin-field">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="admin">
+    </div>
+    <div class="admin-field">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="admin-error" id="adminErr">Username atau password salah.</div>
+    <button class="admin-btn" onclick="doLogin()">Masuk ke Dashboard</button>
+    <p style="font-size:0.65rem;color:var(--text-dim);margin-top:1rem;text-align:center;line-height:1.8">Default: admin / amerta2024<br>Ganti di bagian CONFIG di file HTML</p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-nav">
+    <div class="dash-logo">Amerta Studio — Dashboard</div>
+    <div class="dash-nav-right">
+      <button class="dash-tab" id="tab-booking" onclick="switchTab('booking')" style="background:var(--text);color:#fff;border-color:var(--text)">Booking</button>
+      <button class="dash-tab" id="tab-settings" onclick="switchTab('settings')">Pengaturan</button>
+      <span class="dash-badge">Admin</span>
+      <button class="dash-logout" onclick="logoutAdmin()">Keluar</button>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div class="dash-panel active" id="panel-booking">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="dash-stat-num" id="statTotal">0</div><div class="dash-stat-label">Total Booking</div></div>
+        <div class="dash-stat"><div class="dash-stat-num" id="statToday">0</div><div class="dash-stat-label">Hari Ini</div></div>
+        <div class="dash-stat"><div class="dash-stat-num" id="statPending">0</div><div class="dash-stat-label">Menunggu WA</div></div>
+        <div class="dash-stat"><div class="dash-stat-num" id="statMonth">0</div><div class="dash-stat-label">Bulan Ini</div></div>
+      </div>
+
+      <!-- CALENDAR VISUAL -->
+      <div class="cal-wrap">
+        <div class="cal-header">
+          <div class="dash-section-title" style="margin-bottom:0">Kalender Booking</div>
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div style="display:flex;gap:0.75rem;font-size:0.65rem;color:var(--text-muted);align-items:center">
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a1a2e;margin-right:3px;vertical-align:middle"></span>Track A</span>
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2d5016;margin-right:3px;vertical-align:middle"></span>Track B</span>
+            </div>
+            <div class="cal-nav">
+              <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+              <button class="cal-nav-btn" onclick="calToday()">•</button>
+              <button class="cal-nav-btn" onclick="calNext()">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="cal-title" id="calMonthTitle" style="margin-top:0.5rem;font-size:1rem;color:var(--text-muted)"></div>
+        <div style="margin-top:0.75rem">
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="cal-selected-info" id="calSelectedInfo" style="display:none">
+          <span id="calSelectedLabel" style="font-size:0.72rem;color:var(--text-muted)"></span>
+          <button class="cal-clear-filter" onclick="calClearFilter()">Tampilkan Semua</button>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-section-title">Blokir Slot Waktu</div>
+        <p style="font-size:0.73rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.7">Pilih tanggal lalu klik slot untuk memblokir. Blokir Track A dan Track B secara terpisah.</p>
+        <div style="display:flex;gap:1rem;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap">
+          <input type="date" class="block-date-pick" id="blockDate" onchange="renderBlockSlots()" style="margin-bottom:0">
+          <div style="display:flex;gap:0.5rem">
+            <button class="dash-filter active" id="blockTrackABtn" onclick="setBlockTrack('A',this)">Track A</button>
+            <button class="dash-filter" id="blockTrackBBtn" onclick="setBlockTrack('B',this)">Track B</button>
+          </div>
+        </div>
+        <div class="blocked-grid" id="blockGrid"></div>
+        <button class="btn-primary" style="font-size:0.68rem;padding:0.65rem 1.5rem" onclick="saveBlockedSlots()">Simpan</button>
+      </div>
+
+      <div class="dash-section-title">Daftar Booking</div>
+      <div class="dash-filters">
+        <button class="dash-filter active" onclick="filterBookings('all',this)">Semua</button>
+        <button class="dash-filter" onclick="filterBookings('waiting-wa',this)">Menunggu WA</button>
+        <button class="dash-filter" onclick="filterBookings('confirmed',this)">Dikonfirmasi</button>
+        <button class="dash-filter" onclick="filterBookings('expired',this)">Hangus</button>
+        <button class="dash-filter" onclick="filterBookings('cancelled',this)">Dibatalkan</button>
+        <button class="dash-filter" onclick="filterBookings('A',this)">Track A</button>
+        <button class="dash-filter" onclick="filterBookings('B',this)">Track B</button>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);overflow-x:auto">
+        <table class="bookings-table">
+          <thead>
+            <tr><th>#</th><th>Track</th><th>Tanggal</th><th>Jam</th><th>Nama</th><th>WhatsApp</th><th>Jenis Foto</th><th>Orang</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="bookingsBody"></tbody>
+        </table>
+        <div id="emptyState" style="text-align:center;padding:3rem;color:var(--text-dim);font-size:0.8rem;display:none">Belum ada booking.</div>
+      </div>
+    </div>
+
+    <div class="dash-panel" id="panel-settings">
+      <div class="settings-grid">
+        <div class="settings-section">
+          <div class="settings-title">Info Studio</div>
+          <div class="settings-desc">Nama studio dan nomor WhatsApp admin.</div>
+          <div class="settings-field"><label>Nama Studio</label><input type="text" id="setStudioName" placeholder="Amerta Studio"></div>
+          <div class="settings-field"><label>Nomor WA Admin (62xxx)</label><input type="text" id="setWANumber" placeholder="6285792736305"></div>
+          <button class="settings-save" onclick="saveSettings()">Simpan</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Keamanan</div>
+          <div class="settings-desc">Username dan password admin dashboard.</div>
+          <div class="settings-field"><label>Username</label><input type="text" id="setAdminUser" placeholder="admin"></div>
+          <div class="settings-field"><label>Password Baru</label><input type="password" id="setAdminPass" placeholder="••••••••"></div>
+          <button class="settings-save" onclick="saveSettings()">Simpan</button>
+        </div>
+        <div class="settings-section full">
+          <div class="settings-title">Panduan Sistem Booking</div>
+          <div class="settings-desc">Cara kerja sistem booking dua track.</div>
+          <div class="settings-note">
+            <strong>Track A</strong> (Selfphoto, Couple, Session) dan <strong>Track B</strong> (Photobox, MRT Box, Cozy Booth) adalah dua jalur booking independen. Jam yang sama bisa diisi oleh 1 booking Track A dan 1 booking Track B secara bersamaan.<br><br>
+            <strong>Alur Konfirmasi:</strong> Setelah client mengisi form, booking masuk dengan status "Menunggu WA". Client harus kirim pesan WA ke admin dalam <strong>15 menit</strong>. Jika tidak, booking hangus otomatis. Admin kemudian mengkonfirmasi via dashboard.<br><br>
+            <strong>Batalkan/Ganti Jam:</strong> Client harus menghubungi admin via WA terlebih dahulu. Admin bisa mengubah status booking di dashboard.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, get, update, remove, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// ============================================================
+// ⚙ CONFIG — GANTI DI SINI
+// ============================================================
+let ADMIN_USER = 'admin';
+let ADMIN_PASS = 'amerta2024';
+let WA_NUMBER  = '6285792736305';
+let STUDIO_NAME = 'Amerta Studio';
+const COUNTDOWN_MINUTES = 15;
+// ============================================================
+
+// ---- FIREBASE INIT ----
+const firebaseConfig = {
+  apiKey: "AIzaSyCLG7fvWnnqlvwiFWgIgqH90R3BJjV1OtY",
+  authDomain: "amerta-903df.firebaseapp.com",
+  databaseURL: "https://amerta-903df-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "amerta-903df",
+  storageBucket: "amerta-903df.firebasestorage.app",
+  messagingSenderId: "971224582844",
+  appId: "1:971224582844:web:84250be8486e148c9a1eb9"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ---- FIREBASE HELPERS ----
+async function getBookings(){
+  const snap = await get(ref(db,'bookings'));
+  if(!snap.exists()) return [];
+  const obj = snap.val();
+  return Object.entries(obj).map(([fbKey,v])=>({...v, fbKey}));
+}
+async function saveBooking(booking){
+  // booking.id is our local timestamp id
+  await set(ref(db,`bookings/${booking.id}`), booking);
+}
+async function updateBooking(id, data){
+  await update(ref(db,`bookings/${id}`), data);
+}
+async function deleteBookingFromDB(id){
+  await remove(ref(db,`bookings/${id}`));
+}
+async function getBlocked(){
+  const snap = await get(ref(db,'blocked'));
+  if(!snap.exists()) return {};
+  return snap.val();
+}
+async function saveBlocked(data){
+  await set(ref(db,'blocked'), data);
+}
+
+// Live listener — updates UI whenever DB changes
+function listenBookings(callback){
+  onValue(ref(db,'bookings'), snap => {
+    if(!snap.exists()){callback([]);return;}
+    const obj = snap.val();
+    const list = Object.entries(obj).map(([fbKey,v])=>({...v,fbKey}));
+    callback(list);
+  });
+}
+function listenBlocked(callback){
+  onValue(ref(db,'blocked'), snap => {
+    callback(snap.exists() ? snap.val() : {});
+  });
+}
+// Returning unsubscribe function variants (for slot listener cleanup)
+function listenBookingsLive(callback){
+  const r=ref(db,'bookings');
+  const unsub=onValue(r, snap => {
+    if(!snap.exists()){callback([]);return;}
+    const obj=snap.val();
+    callback(Object.entries(obj).map(([fbKey,v])=>({...v,fbKey})));
+  });
+  return unsub; // Firebase onValue returns unsubscribe fn
+}
+function listenBlockedLive(callback){
+  const r=ref(db,'blocked');
+  const unsub=onValue(r, snap => {
+    callback(snap.exists() ? snap.val() : {});
+  });
+  return unsub;
+}
+
+// ============================================================
+// APP LOGIC
+// ============================================================
+
+// Photo types per track
+const TRACK_TYPES = {
+  A: [
+    {id:'selfphoto', icon:'🤳', name:'Selfphoto'},
+    {id:'couple',    icon:'💑', name:'Photo Couple'},
+    {id:'session',   icon:'📸', name:'Photo Session'},
+  ],
+  B: [
+    {id:'photobox',  icon:'🗃️', name:'Photobox'},
+    {id:'mrtbox',    icon:'🚇', name:'MRT Box'},
+    {id:'cozybooth', icon:'🛋️', name:'Cozy Booth'},
+  ]
+};
+const typeNames={selfphoto:'Selfphoto',couple:'Photo Couple',session:'Photo Session',photobox:'Photobox',mrtbox:'MRT Box',cozybooth:'Cozy Booth'};
+
+function generateSlots(){
+  const s=[];let h=9,m=0;
+  while(!(h===21&&m===0)){
+    s.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
+    m+=30;if(m>=60){m=0;h++;}
+  }
+  return s;
+}
+const ALL_SLOTS=generateSlots();
+
+let state={date:'',time:'',name:'',phone:'',email:'',people:'',photoType:'',notes:'',track:'A'};
+let countdownInterval=null;
+let currentBookingId=null;
+
+// ---- MOBILE MENU ----
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// ---- TRACK SELECTION ----
+function selectTrack(t){
+  state.track=t;
+  state.photoType='';
+  state.time='';
+  document.getElementById('trackOptA').className='track-opt'+(t==='A'?' selected-track-a':'');
+  document.getElementById('trackOptB').className='track-opt'+(t==='B'?' selected-track-b':'');
+  document.getElementById('step1Sub').textContent=
+    t==='A'
+      ? 'Track A: Selfphoto, Couple, Session. Satu slot per jam di track ini.'
+      : 'Track B: Photobox, MRT Box, Cozy Booth. Satu slot per jam di track ini.';
+  renderPhotoTypes();
+  // Detach old slot listeners before re-subscribing with new track
+  if(_slotUnsubBookings){_slotUnsubBookings();_slotUnsubBookings=null;}
+  if(_slotUnsubBlocked){_slotUnsubBlocked();_slotUnsubBlocked=null;}
+  if(state.date) renderTimeSlots();
+  document.getElementById('step1Next').disabled=true;
+}
+
+function renderPhotoTypes(){
+  const grid=document.getElementById('photoTypesGrid');
+  grid.innerHTML='';
+  (TRACK_TYPES[state.track]||[]).forEach(t=>{
+    const div=document.createElement('div');
+    div.className='photo-type'+(state.photoType===t.id?' selected':'');
+    div.id='pt-'+t.id;
+    div.innerHTML=`<div class="photo-type-icon">${t.icon}</div><div class="photo-type-name">${t.name}</div>`;
+    div.onclick=()=>selectPhotoType(t.id);
+    grid.appendChild(div);
+  });
+}
+
+// Initialise with Track A selected
+selectTrack('A');
+
+// ---- TIME SLOTS ----
+// ---- LIVE SLOT LISTENER ----
+// Keeps track of active Firebase listeners so we can detach when date/track changes
+let _slotUnsubBookings = null;
+let _slotUnsubBlocked = null;
+let _slotBlockedCache = {};
+let _slotBookingsCache = [];
+
+function renderTimeSlots(){
+  const date=document.getElementById('bookingDate').value;
+  if(!date)return;
+  // If date/track changed, detach old listeners
+  if(state.date!==date || state.time){
+    state.time='';
+    document.getElementById('step1Next').disabled=true;
+  }
+  state.date=date;
+
+  const grid=document.getElementById('timeGrid');
+  grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:1.5rem;color:var(--text-dim);font-size:0.8rem">Memuat slot...</div>';
+
+  // Detach previous listeners
+  if(_slotUnsubBookings){_slotUnsubBookings();_slotUnsubBookings=null;}
+  if(_slotUnsubBlocked){_slotUnsubBlocked();_slotUnsubBlocked=null;}
+
+  // Live listen to blocked slots for this date+track
+  _slotUnsubBlocked = listenBlockedLive(blockedAll=>{
+    _slotBlockedCache=blockedAll;
+    _drawSlots(date,grid);
+  });
+
+  // Live listen to all bookings — re-draw slots on any booking change
+  _slotUnsubBookings = listenBookingsLive(bookings=>{
+    autoExpireBookings(bookings);
+    _slotBookingsCache=bookings;
+    _drawSlots(date,grid);
+  });
+}
+
+function _drawSlots(date,grid){
+  const track=state.track;
+  const blockedForTrack=(_slotBlockedCache[`${date}_${track}`]||[]);
+  const booked=_slotBookingsCache.filter(b=>
+    b.date===date &&
+    b.track===track &&
+    !['cancelled','expired'].includes(b.status)
+  ).map(b=>b.time);
+
+  // Remember previously selected slot
+  const prevSelected=state.time;
+
+  grid.innerHTML='';
+  ALL_SLOTS.forEach(slot=>{
+    const unavail=blockedForTrack.includes(slot)||booked.includes(slot);
+    const div=document.createElement('div');
+    const isSelected=!unavail&&slot===prevSelected;
+    div.className='time-slot'+(unavail?' booked':isSelected?' selected':'');
+    div.textContent=slot;
+    if(!unavail){
+      div.onclick=()=>{
+        document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+        div.classList.add('selected');
+        state.time=slot;
+        document.getElementById('step1Next').disabled=false;
+      };
+    } else if(slot===prevSelected){
+      // Slot was selected but now booked by someone else
+      state.time='';
+      document.getElementById('step1Next').disabled=true;
+      showToast('Slot '+slot+' baru saja dipesan orang lain. Pilih jam lain.');
+    }
+    grid.appendChild(div);
+  });
+}
+
+function selectPhotoType(type){
+  state.photoType=type;
+  document.querySelectorAll('.photo-type').forEach(el=>el.classList.remove('selected'));
+  const el=document.getElementById('pt-'+type);
+  if(el)el.classList.add('selected');
+}
+
+function goToBookingWithType(type,track){
+  state.track=track||'A';
+  selectTrack(state.track);
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    goStep(2);
+    selectPhotoType(type);
+  },500);
+}
+
+// ---- STEP NAVIGATION ----
+function goStep(n){
+  // Detach live slot listeners when leaving step 1
+  if(n!==1){
+    if(_slotUnsubBookings){_slotUnsubBookings();_slotUnsubBookings=null;}
+    if(_slotUnsubBlocked){_slotUnsubBlocked();_slotUnsubBlocked=null;}
+  }
+  if(n===2){
+    renderPhotoTypes();
+    if(state.photoType) selectPhotoType(state.photoType);
+  }
+  if(n===3){
+    const name=document.getElementById('inputName').value.trim();
+    const phone=document.getElementById('inputPhone').value.trim();
+    const ppl=document.getElementById('inputPeople').value.trim();
+    if(!name||!phone||!ppl||!state.photoType){
+      alert('Harap lengkapi: Nama, WhatsApp, Jumlah Orang, dan Jenis Foto.');return;
+    }
+    state.name=name;state.phone=phone;
+    state.email=document.getElementById('inputEmail').value.trim();
+    state.people=ppl;
+    state.notes=document.getElementById('inputNotes').value.trim();
+    buildConfirm();
+    startCountdown();
+  }
+  document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('active',i===n-1));
+  updateProgress(n);
+  window.scrollTo({top:document.getElementById('booking').offsetTop-80,behavior:'smooth'});
+}
+
+function updateProgress(n){
+  for(let i=1;i<=3;i++){
+    document.getElementById('pd'+i).className='prog-dot'+(i<n?' done':i===n?' active':'');
+    document.getElementById('pl'+i).className='prog-label'+(i<n?' done':i===n?' active':'');
+    if(i<3)document.getElementById('pline'+i).className='prog-line'+(i<n?' done':'');
+  }
+}
+
+// ---- CONFIRM + COUNTDOWN ----
+async function buildConfirm(){
+  const d=new Date(state.date+'T00:00:00');
+  const ds=d.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('confirmBadge').textContent=state.time+' WIB';
+  const tb=document.getElementById('confirmTrackBadge');
+  tb.textContent='Track '+state.track;
+  tb.className='track-filter-badge '+(state.track==='A'?'track-a-inline':'track-b-inline');
+  document.getElementById('cDate').textContent=ds;
+  document.getElementById('cTime').textContent=state.time+' WIB';
+  document.getElementById('cName').textContent=state.name;
+  document.getElementById('cPhone').textContent=state.phone;
+  document.getElementById('cType').textContent=typeNames[state.photoType]||state.photoType;
+  document.getElementById('cPeople').textContent=state.people+' orang';
+  if(state.notes){document.getElementById('cNotes').textContent=state.notes;document.getElementById('cNotesRow').style.display='flex';}
+  else document.getElementById('cNotesRow').style.display='none';
+
+  const newId = Date.now();
+  const entry={
+    id:newId, date:state.date, time:state.time, name:state.name,
+    phone:state.phone, email:state.email, people:state.people,
+    photoType:state.photoType, notes:state.notes,
+    status:'waiting-wa', track:state.track,
+    created:new Date().toISOString(),
+    expiresAt:new Date(Date.now()+COUNTDOWN_MINUTES*60*1000).toISOString()
+  };
+  await saveBooking(entry);
+  currentBookingId=newId;
+  notifyAdminWA(entry);
+}
+
+function startCountdown(){
+  if(countdownInterval)clearInterval(countdownInterval);
+  const box=document.getElementById('countdownBox');
+  const timer=document.getElementById('countdownTimer');
+  const btn=document.getElementById('waSendBtn');
+  box.classList.remove('expired');
+  btn.disabled=false;
+  btn.style.opacity='1';
+
+  const endTime=Date.now()+COUNTDOWN_MINUTES*60*1000;
+  function tick(){
+    const remaining=endTime-Date.now();
+    if(remaining<=0){
+      clearInterval(countdownInterval);
+      timer.textContent='00:00';
+      box.classList.add('expired');
+      document.querySelector('.countdown-title').textContent='Booking Hangus!';
+      document.querySelector('.countdown-desc').textContent='Waktu konfirmasi telah habis. Silakan mulai booking baru.';
+      btn.disabled=true;btn.style.opacity='0.4';
+      // Mark as expired in Firebase
+      if(currentBookingId) updateBooking(currentBookingId,{status:'expired'});
+      return;
+    }
+    const m=Math.floor(remaining/60000);
+    const s=Math.floor((remaining%60000)/1000);
+    timer.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  tick();
+  countdownInterval=setInterval(tick,1000);
+}
+
+function sendToWA(){
+  const d=new Date(state.date+'T00:00:00');
+  const ds=d.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const trackLabel=state.track==='A'?'Track A (Studio Session)':'Track B (Print Booth)';
+  const msg=`Halo Admin ${STUDIO_NAME}!\n\nSaya ingin konfirmasi booking berikut:\n\n\u{1F4C5} *Tanggal:* ${ds}\n\u{23F0} *Jam:* ${state.time} WIB\n\u{1F3AF} *Track:* ${trackLabel}\n\u{1F464} *Nama:* ${state.name}\n\u{1F4F1} *WA:* ${state.phone}\n\u{1F4F8} *Jenis Foto:* ${typeNames[state.photoType]}\n\u{1F465} *Jumlah Orang:* ${state.people}${state.notes?'\n\u{1F4DD} *Catatan:* '+state.notes:''}\n\nMohon konfirmasi ketersediaan dan info pembayaran. Terima kasih!`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+  if(currentBookingId) updateBooking(currentBookingId,{status:'pending'});
+}
+
+function notifyAdminWA(booking){
+  const d=new Date(booking.date+'T00:00:00');
+  const ds=d.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const trackLabel=booking.track==='A'?'Track A (Studio Session)':'Track B (Print Booth)';
+  const msg=`\u{1F514} *Booking Baru Masuk!*\n\n\u{1F4C5} *Tanggal:* ${ds}\n\u{23F0} *Jam:* ${booking.time} WIB\n\u{1F3AF} *Track:* ${trackLabel}\n\u{1F464} *Nama:* ${booking.name}\n\u{1F4F1} *WA Client:* ${booking.phone}\n\u{1F4F8} *Jenis Foto:* ${typeNames[booking.photoType]||booking.photoType}\n\u{1F465} *Jumlah Orang:* ${booking.people}${booking.notes?'\n\u{1F4DD} *Catatan:* '+booking.notes:''}\n\nClient akan konfirmasi via WA dalam 15 menit. Cek dashboard untuk konfirmasi booking.`;
+  const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  const notifEl=document.getElementById('adminWANotifStatus');
+  const win=window.open(url,'_blank','noopener');
+  if(notifEl){
+    notifEl.style.display='inline-flex';
+    if(win){notifEl.className='wa-notif-badge';notifEl.textContent='\u2713 Notif WA terkirim ke admin';}
+    else{notifEl.className='wa-notif-badge fail';notifEl.textContent='\u26A0 Pop-up diblokir — izinkan pop-up untuk notif admin';}
+    setTimeout(()=>{if(notifEl)notifEl.style.display='none';},6000);
+  }
+}
+
+function sendChangeRequestWA(){
+  const d=new Date(state.date+'T00:00:00');
+  const ds=d.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const msg=`Halo Admin ${STUDIO_NAME}!\n\nSaya ingin mengubah/membatalkan booking saya:\n\n📅 *Tanggal:* ${ds}\n⏰ *Jam:* ${state.time} WIB\n👤 *Nama:* ${state.name}\n📱 *WA:* ${state.phone}\n\nMohon bantuannya. Terima kasih! 🙏`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ---- ADMIN ----
+function openAdminLogin(){document.getElementById('admin-overlay').classList.add('open')}
+function closeAdminLogin(){document.getElementById('admin-overlay').classList.remove('open');document.getElementById('adminErr').style.display='none'}
+
+function doLogin(){
+  const u=document.getElementById('adminUser').value;
+  const p=document.getElementById('adminPass').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){closeAdminLogin();openDashboard();}
+  else document.getElementById('adminErr').style.display='block';
+}
+
+function openDashboard(){
+  document.getElementById('dashboard').classList.add('open');
+  document.body.style.overflow='hidden';
+  loadSettings();
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('blockDate').value=today;
+  renderBlockSlots();
+  // Live realtime listener — auto-refreshes table whenever DB changes
+  listenBookings(bookings=>{
+    autoExpireBookings(bookings).then(()=>{
+      const fresh=bookings.filter(b=>b.status!==undefined);
+      updateDashboardStats(fresh);
+      renderBookingsTable(fresh);
+      calRender(fresh);
+    });
+  });
+  calRender([]);
+  listenBlocked(data=>{ blockedCache=data; });
+}
+
+function logoutAdmin(){
+  document.getElementById('dashboard').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.dash-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  document.getElementById('tab-booking').style.cssText=tab==='booking'?'background:var(--text);color:#fff;border-color:var(--text)':'';
+  document.getElementById('tab-settings').style.cssText=tab==='settings'?'background:var(--text);color:#fff;border-color:var(--text)':'';
+}
+
+async function autoExpireBookings(bookings){
+  if(!bookings) bookings = await getBookings();
+  const now=new Date();
+  const promises=[];
+  bookings.forEach(b=>{
+    if(b.status==='waiting-wa'&&b.expiresAt&&new Date(b.expiresAt)<now){
+      promises.push(updateBooking(b.id,{status:'expired'}));
+    }
+  });
+  await Promise.all(promises);
+}
+
+let blockedCache={};
+
+function updateDashboardStats(bookings){
+  const today=new Date().toISOString().split('T')[0];
+  const month=new Date().toISOString().slice(0,7);
+  document.getElementById('statTotal').textContent=bookings.length;
+  document.getElementById('statToday').textContent=bookings.filter(x=>x.date===today).length;
+  document.getElementById('statPending').textContent=bookings.filter(x=>x.status==='waiting-wa').length;
+  document.getElementById('statMonth').textContent=bookings.filter(x=>x.date&&x.date.startsWith(month)).length;
+}
+
+async function refreshDashboard(){
+  const bookings=await getBookings();
+  await autoExpireBookings(bookings);
+  const fresh=await getBookings();
+  updateDashboardStats(fresh);
+  renderBookingsTable(fresh);
+}
+
+async function filterBookings(f,btn){
+  document.querySelectorAll('.dash-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const b=await getBookings();
+  let filtered=b;
+  if(f==='A'||f==='B') filtered=b.filter(x=>x.track===f);
+  else if(f!=='all') filtered=b.filter(x=>x.status===f);
+  renderBookingsTable(filtered);
+}
+
+function renderBookingsTable(bookings){
+  const tbody=document.getElementById('bookingsBody');
+  const empty=document.getElementById('emptyState');
+  tbody.innerHTML='';
+  const sorted=[...bookings].sort((a,b)=>new Date(b.created)-new Date(a.created));
+  if(!sorted.length){empty.style.display='block';return;}
+  empty.style.display='none';
+  sorted.forEach((b,i)=>{
+    const ds=new Date(b.date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+    const sc={pending:'status-pending','waiting-wa':'status-waiting-wa',confirmed:'status-confirmed',cancelled:'status-cancelled',expired:'status-expired'};
+    const sl={pending:'Dikonfirmasi WA','waiting-wa':'Menunggu WA',confirmed:'Dikonfirmasi',cancelled:'Dibatalkan',expired:'Hangus'};
+    const trackBadge=`<span class="track-filter-badge ${b.track==='A'?'track-a-inline':'track-b-inline'}">${b.track}</span>`;
+    const tr=document.createElement('tr');
+    // Expire countdown for waiting-wa
+    let expireInfo='';
+    if(b.status==='waiting-wa'&&b.expiresAt){
+      const remaining=new Date(b.expiresAt)-new Date();
+      if(remaining>0){
+        const m=Math.floor(remaining/60000);const s=Math.floor((remaining%60000)/1000);
+        expireInfo=` <span style="font-size:0.62rem;color:#e67e22">(${m}:${String(s).padStart(2,'0')})</span>`;
+      }
+    }
+    tr.innerHTML=`<td style="color:var(--text-dim)">${i+1}</td><td>${trackBadge}</td><td>${ds}</td><td>${b.time}</td><td style="color:var(--text);font-weight:400">${b.name}</td><td><a href="https://wa.me/${(b.phone||'').replace(/\D/g,'')}" target="_blank" style="color:#2d8a5e;text-decoration:none">${b.phone}</a></td><td>${typeNames[b.photoType]||b.photoType}</td><td>${b.people}</td><td><span class="status-badge ${sc[b.status]||''}">${sl[b.status]||b.status}</span>${expireInfo}</td><td><div class="action-btns">${b.status==='waiting-wa'||b.status==='pending'?`<button class="action-btn" onclick="setStatus(${b.id},'confirmed')">Konfirmasi</button>`:''}${!['cancelled','expired'].includes(b.status)?`<button class="action-btn danger" onclick="setStatus(${b.id},'cancelled')">Batalkan</button>`:''}<button class="action-btn danger" onclick="deleteBooking(${b.id})">Hapus</button></div></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+async function setStatus(id,status){
+  await updateBooking(id,{status});
+  showToast('Status diperbarui!');
+}
+async function deleteBooking(id){
+  if(!confirm('Hapus booking ini?'))return;
+  await deleteBookingFromDB(id);
+  showToast('Booking dihapus.');
+}
+
+// ---- BLOCK SLOTS (per track) ----
+let tempBlocked={};
+let currentBlockTrack='A';
+
+function setBlockTrack(t,btn){
+  currentBlockTrack=t;
+  document.querySelectorAll('#blockTrackABtn,#blockTrackBBtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBlockSlots();
+}
+
+function renderBlockSlots(){
+  const date=document.getElementById('blockDate').value;if(!date)return;
+  const key=`${date}_${currentBlockTrack}`;
+  const all=getBlocked();
+  if(!tempBlocked[key])tempBlocked[key]=[...(all[key]||[])];
+  const grid=document.getElementById('blockGrid');grid.innerHTML='';
+  ALL_SLOTS.forEach(slot=>{
+    const isB=(tempBlocked[key]||[]).includes(slot);
+    const div=document.createElement('div');
+    div.className='blocked-slot'+(isB?' blocked-set':'');
+    div.innerHTML=`<span>${slot}</span><span style="font-size:0.65rem">${isB?'✕':'○'}</span>`;
+    div.onclick=()=>{
+      if(!tempBlocked[key])tempBlocked[key]=[];
+      const idx=tempBlocked[key].indexOf(slot);
+      if(idx>=0)tempBlocked[key].splice(idx,1);else tempBlocked[key].push(slot);
+      const d=document.getElementById('blockDate').value;
+      renderBlockSlots();
+      setTimeout(()=>document.getElementById('blockDate').value=d,0);
+    };
+    grid.appendChild(div);
+  });
+}
+
+function saveBlockedSlots(){
+  const date=document.getElementById('blockDate').value;if(!date)return;
+  const key=`${date}_${currentBlockTrack}`;
+  const all=getBlocked();
+  all[key]=tempBlocked[key]||[];
+  saveBlocked(all);
+  showToast('Slot berhasil disimpan!');
+}
+
+// ---- SETTINGS ----
+function loadSettings(){
+  document.getElementById('setStudioName').value=STUDIO_NAME;
+  document.getElementById('setWANumber').value=WA_NUMBER;
+  document.getElementById('setAdminUser').value=ADMIN_USER;
+}
+function saveSettings(){
+  const sn=document.getElementById('setStudioName').value.trim();
+  const wa=document.getElementById('setWANumber').value.trim();
+  const au=document.getElementById('setAdminUser').value.trim();
+  const ap=document.getElementById('setAdminPass').value.trim();
+  if(sn)STUDIO_NAME=sn;
+  if(wa)WA_NUMBER=wa;
+  if(au)ADMIN_USER=au;
+  if(ap)ADMIN_PASS=ap;
+  showToast('Pengaturan disimpan!');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toastMsg');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+
+// ---- CALENDAR ----
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelectedDate = null;
+let calBookingsCache = [];
+
+function calRender(bookings){
+  if(bookings) calBookingsCache = bookings;
+  const b = calBookingsCache.filter(x=>!['cancelled','expired'].includes(x.status));
+  const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('calMonthTitle').textContent = monthNames[calMonth]+' '+calYear;
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(d=>{
+    const el=document.createElement('div');el.className='cal-day-label';el.textContent=d;grid.appendChild(el);
+  });
+
+  const firstDay = new Date(calYear,calMonth,1).getDay();
+  const daysInMonth = new Date(calYear,calMonth+1,0).getDate();
+  const today = new Date().toISOString().split('T')[0];
+
+  for(let i=0;i<firstDay;i++){
+    const el=document.createElement('div');el.className='cal-cell cal-empty';grid.appendChild(el);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayBookings = b.filter(x=>x.date===dateStr);
+    const hasA = dayBookings.some(x=>x.track==='A');
+    const hasB = dayBookings.some(x=>x.track==='B');
+
+    const el=document.createElement('div');
+    el.className='cal-cell'+(dayBookings.length?' cal-has-booking':'')+(dateStr===today?' cal-today':'')+(dateStr===calSelectedDate?' cal-selected':'');
+
+    let dotsHtml='';
+    if(hasA&&hasB) dotsHtml='<div class="cal-dots"><div class="cal-dot cal-dot-a"></div><div class="cal-dot cal-dot-b"></div></div>';
+    else if(hasA) dotsHtml='<div class="cal-dots"><div class="cal-dot cal-dot-a"></div></div>';
+    else if(hasB) dotsHtml='<div class="cal-dots"><div class="cal-dot cal-dot-b"></div></div>';
+
+    el.innerHTML=`<span>${d}</span>${dotsHtml}`;
+    if(dayBookings.length){
+      el.onclick=()=>calSelectDate(dateStr,dayBookings.length);
+    } else {
+      el.style.opacity='0.45';
+    }
+    grid.appendChild(el);
+  }
+}
+
+function calSelectDate(dateStr,count){
+  calSelectedDate = calSelectedDate===dateStr ? null : dateStr;
+  calRender();
+  const info = document.getElementById('calSelectedInfo');
+  const label = document.getElementById('calSelectedLabel');
+  if(calSelectedDate){
+    const d=new Date(dateStr+'T00:00:00');
+    const ds=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    label.textContent = ds+' — '+count+' booking';
+    info.style.display='flex';
+    // Filter table
+    filterBookingsByDate(calSelectedDate);
+  } else {
+    info.style.display='none';
+    refreshDashboard();
+  }
+}
+
+async function filterBookingsByDate(dateStr){
+  const b = await getBookings();
+  const filtered = b.filter(x=>x.date===dateStr);
+  renderBookingsTable(filtered);
+}
+
+function calClearFilter(){
+  calSelectedDate=null;
+  document.getElementById('calSelectedInfo').style.display='none';
+  calRender();
+  refreshDashboard();
+}
+
+function calPrev(){
+  calMonth--;if(calMonth<0){calMonth=11;calYear--;}
+  calRender();
+}
+function calNext(){
+  calMonth++;if(calMonth>11){calMonth=0;calYear++;}
+  calRender();
+}
+function calToday(){
+  const now=new Date();calYear=now.getFullYear();calMonth=now.getMonth();
+  calSelectedDate=null;
+  document.getElementById('calSelectedInfo').style.display='none';
+  calRender();
+  refreshDashboard();
+}
+
+// ---- INIT ----
+document.addEventListener('DOMContentLoaded',()=>{
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('bookingDate').min=today;
+  document.getElementById('bookingDate').value=today;
+  renderTimeSlots();
+  // Auto-expire check every minute
+  setInterval(()=>{
+    autoExpireBookings();
+    if(document.getElementById('dashboard').classList.contains('open')) refreshDashboard();
+  },60000);
+});
+</script>
+</body>
+</html>
